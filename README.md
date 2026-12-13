@@ -19,9 +19,10 @@ This website is built with NuxtJS. For more information on how that works, check
 
 ## Production deployment
 
-GitHub Actions generates the site on pushes to `master` and uploads
-`.output/public` to the `spacestation13` Cloudflare Pages project. Run
-**Deploy to Cloudflare Pages** from the Actions tab to redeploy `master` manually.
+On pushes to `master`, GitHub Actions runs CI before generating the site and
+uploading `.output/public` to the `spacestation13` Cloudflare Pages project.
+Run **Deploy to Cloudflare Pages** from the Actions tab to redeploy `master`
+manually with the same CI checks.
 
 Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_PAGES_PROJECT` as GitHub Actions
 variables. Set `CLOUDFLARE_API_TOKEN` as a secret in the GitHub `production`
