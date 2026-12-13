@@ -14,8 +14,13 @@ export default defineNuxtConfig({
 		preset: 'bun',
 	},
 
+	icon: {
+		clientBundle: {
+			scan: true,
+		},
+	},
+
 	modules: [
-		'@nuxt/content',
 		'@nuxt/eslint',
 		'@nuxt/fonts',
 		'@nuxt/icon',

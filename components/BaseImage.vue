@@ -20,15 +20,14 @@
 
 		<div v-if="open" class="base-image-modal">
 			<div>
-				<nuxt-picture
+				<img
 					v-click-outside="away"
-					class="inline-block rounded-sm"
+					class="inline-block rounded-sm mx-auto"
 					loading="lazy"
 					:src="src"
+					:alt="imgAttrs.alt || ''"
 					:width="width"
 					:height="height"
-					:sizes="sizes"
-					:img-attrs="{ class: 'mx-auto' }"
 					@load="onImageLoad"
 				/>
 				<Icon
@@ -47,7 +46,7 @@
 </template>
 
 <script setup>
-const props = defineProps({
+defineProps({
 	src: {
 		type: String,
 		required: true,
@@ -72,10 +71,6 @@ const props = defineProps({
 const imageButton = ref(null)
 const open = ref(false)
 const loading = ref(false)
-
-const sizes = computed(() => {
-	return props.width ? `${props.width}` : false
-})
 
 const onKeyPress = (e) => {
 	if (e.key === 'Escape') {

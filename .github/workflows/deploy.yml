@@ -1,0 +1,55 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Generate static site
+        run: |
+          bun run generate
+          test -s .output/public/index.html
+        env:
+          NUXT_SITE_URL: https://spacestation13.com
+          NODE_API_URL: https://node.goonhub.com
+
+      - name: Publish to Cloudflare Pages
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?Set the Cloudflare Pages API token in GitHub Actions secrets}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set the Cloudflare account ID in GitHub Actions variables}"
+          : "${CLOUDFLARE_PAGES_PROJECT:?Set the Pages project name in GitHub Actions variables}"
+          npx --yes wrangler@4.136.3 pages deploy .output/public --project-name="$CLOUDFLARE_PAGES_PROJECT" --branch=master
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
