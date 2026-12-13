@@ -13,16 +13,11 @@
 			</div>
 		</div>
 		<div class="card server-blurbs">
-			<div v-if="!servers?.length" class="p-10 text-center">
-				<Icon name="svg-spinners:6-dots-scale" size="2em" />
-			</div>
-			<template v-else>
-				<ServerBlurb
-					v-for="(server, index) in servers"
-					:key="index"
-					v-bind="server"
-				/>
-			</template>
+			<ServerBlurb
+				v-for="server in servers"
+				:key="server.name"
+				v-bind="server"
+			/>
 		</div>
 	</div>
 </template>
@@ -33,12 +28,12 @@ definePageMeta({
 	title: 'Quick Play',
 })
 
-const { data: servers } = await useAsyncData(
-	'servers',
-	() => {
-		return queryCollection('servers').order('created', 'asc').all()
-	},
-	{ server: false },
+const serverFiles = import.meta.glob('~/content/servers/*.json', {
+	eager: true,
+	import: 'default',
+})
+const servers = Object.values(serverFiles).sort((a, b) =>
+	a.created.localeCompare(b.created),
 )
 </script>
 

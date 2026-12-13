@@ -11,7 +11,7 @@
 	"scripts": {
 		"build": "nuxt build",
 		"dev": "nuxt dev",
-		"generate": "nuxt generate",
+		"generate": "nuxt generate --preset static",
 		"preview": "nuxt preview",
 		"postinstall": "nuxt prepare",
 		"lint:js": "eslint .",
@@ -23,6 +23,7 @@
 	},
 	"devDependencies": {
 		"@iconify-json/fa6-brands": "^1.2.5",
+		"@iconify-json/fa6-regular": "^1.2.4",
 		"@iconify-json/fa6-solid": "^1.2.3",
 		"@iconify-json/svg-spinners": "^1.2.2",
 		"@types/bun": "latest",
@@ -35,26 +36,20 @@
 		"typescript": "^5"
 	},
 	"dependencies": {
-		"@nuxt/content": "3.5.1",
 		"@nuxt/eslint": "1.4.1",
 		"@nuxt/fonts": "0.11.4",
 		"@nuxt/icon": "1.13.0",
 		"@nuxt/image": "1.10.0",
 		"@nuxtjs/sitemap": "7.3.1",
 		"@nuxtjs/tailwindcss": "^6.0.0",
-		"better-sqlite3": "^13.0.3",
 		"eslint": "^9.0.0",
 		"nuxt": "^3.17.5",
 		"vue": "^3.5.16",
 		"vue-dompurify-html": "^5.3.0",
 		"vue-router": "^4.5.1"
 	},
-	"overrides": {
-		"better-sqlite3": "13.0.3"
-	},
 	"trustedDependencies": [
 		"@parcel/watcher",
-		"better-sqlite3",
 		"esbuild",
 		"sharp",
 		"unrs-resolver"
